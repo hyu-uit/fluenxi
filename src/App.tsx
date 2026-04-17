@@ -1,6 +1,7 @@
 import "./App.css";
 import { useAgora } from "./hooks/useAgora";
 import { VideoPlayer } from "./components/VideoPlayer";
+import { useVoiceSetup } from "./hooks/useVoiceSetup";
 
 function App() {
   const {
@@ -12,9 +13,12 @@ function App() {
     joinChannel,
     leaveChannel,
   } = useAgora();
+  const { startRecording, stopRecording } = useVoiceSetup();
 
   return (
     <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
+      <button onClick={startRecording}>Start Recording</button>
+      <button onClick={stopRecording}>Stop Recording</button>
       <div style={{ marginBottom: "20px" }}>
         {!inCall ? (
           <div>
